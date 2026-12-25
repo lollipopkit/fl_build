@@ -150,7 +150,7 @@ Future<void> setupLinuxDir() async {
   final appRun = '''
 #!/bin/sh
 cd "\$(dirname "\$0")"
-exec ./$appName
+exec ./$appName "\$@"
 ''';
   const appRunPath = '$LINUX_APP_DIR/AppRun';
   await File(appRunPath).writeAsString(appRun);
